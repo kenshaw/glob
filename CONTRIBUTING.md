@@ -95,3 +95,16 @@ differ and on a skill that `skills-lock.json` does not name. See D2.
 Tag only when a maintainer says so, and only after CI passes on the commit.
 The module has a plain semver tag, such as `v0.2.0`. Never move a tag that is
 published, because the module proxy caches it.
+
+The workflow `.github/workflows/release.yml` publishes the GitHub release when
+you push the tag. The message of the tag becomes the notes of the release.
+Write the notes in Markdown to a file outside the repository, then make an
+annotated tag and push it:
+
+```bash
+git tag -a --cleanup=whitespace -F ../notes.md v0.3.0
+git push origin v0.3.0
+```
+
+Keep `--cleanup=whitespace`. Without it, git deletes each Markdown heading,
+because a heading starts with `#`. The workflow refuses a lightweight tag.
