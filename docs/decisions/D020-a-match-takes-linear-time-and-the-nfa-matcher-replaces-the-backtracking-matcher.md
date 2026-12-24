@@ -54,5 +54,6 @@ The search and the fuzz tests also found these faults, and each is fixed:
 
 The NFA matcher costs time on some patterns that the optimized matchers held
 before. `[a-z][!a-x]*cat*[h][!b]*eyes*` takes 180 ns in place of 90 ns, because
-its tree of optimized matchers is not linear. Open question 6 in `PLAN.md`
-asks the maintainers if that cost is acceptable.
+its tree of optimized matchers is not linear. The maintainers accepted that
+cost on 2026-11-28, with no option that keeps the optimized matchers for
+trusted input. Item 10 of `BACKLOG.md` can win the time back.
